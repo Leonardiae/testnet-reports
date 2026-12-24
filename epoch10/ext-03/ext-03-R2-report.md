@@ -1,0 +1,22 @@
+Epoch and node name: epoch 10, ext-03 (term 2)
+
+Public pool address: -1:c5f3b2a7e7fb091ef1360c4b4f921b8eea36fe32b7a7be91f255021e939d3700
+
+Election ID and observed UTC interval: expected 1797984000 (2026-12-23T00:00:00Z), observed 1797984000; observed 2026-12-22T11:50:01Z to 2026-12-24T00:32Z, past the end of term 2 (17 snapshots in the cycle, to 2026-12-23T11:30:01Z, and 5 more to 2026-12-24T00:15:00Z; our monitoring also ran every minute, without a gap, over the whole interval)
+
+Pre-election head, wallet balance, free disk, memory and restarts: 2026-12-22T11:50:01Z: head 279234, wallet 8.752748132 TOS, pool 10,010.984354793 TOS, free disk 376.5 GiB (-31.3 GiB since the previous cycle's snapshot at 2026-12-21T11:50:01Z; since the handover it has stayed level, between 349.6 and 351.8 GiB in our snapshots from 2026-12-23T00:15:00Z to 2026-12-24T00:15:00Z), memory 19.4 GiB, restarts validator 0, elections service 0, services active/active (memory is MemoryCurrent, page cache included)
+
+Stake acceptance (result and public receipt or coordinator reference): PASS (own node: the elections service logged "stake found in elector" at 2026-12-22T12:00:42Z for election 1797984000, validator key id 031bae1cae45cbb4; the pool sent 10,003.1788215 TOS to the Elector at 2026-12-22T12:00:03Z, lt 318540000003, hash wZdqEieb2KLSQ424Lp8XFPEgnIs1a2ny80hVzw9mIs8=, and the Elector held 10,002.1788215 TOS of it for our pool)
+
+Handover (result, key-block ID, active term and membership): PASS (own node at 2026-12-23T00:15:00Z: term 2026-12-23T00:00:00Z to 2026-12-24T00:00:00Z, 16 validators, pool is a member; key block 342578 root MzvgpEID0PIVfe7rHR3LoepoAqXTLbz0t7bLjWCK4Ho= file nnDWTzCqhoztDjvEv5RkhF2bMuG48fqs/al4VDGA3pw=; coordinator reference: the review of testnet-reports PR 173 (2026-12-23T09:48:17Z) confirms the same root and file hash for key block 342578, https://github.com/tosnetwork/testnet-reports/pull/173#issuecomment-7987829918)
+
+Previous stake recovery (result and receipt, if due): PASS: the term-1 stake was recovered at 2026-12-23T12:00:02Z, without reconfiguring the wallet. The Elector paid our pool 10,677.908967004 TOS (lt 519826000007, hash EoNoBtFd7LX2548Fxod7THFyijAAYsr2FYARsIp7b7U=): the term-1 stake of 10,002.1788215 TOS, the reward of 675.533926504 TOS and the 0.196219 TOS that the recover request carried. The elections service, running since 2026-12-21T13:38:42Z (journal to 2026-12-24T00:32Z), sent that request in its first pass with election 1798070400 open (operator wallet lt 519826000001, hash Y4Dw50IyIKQbMFCp7pM4IKSI0Z3apu1avjIvptm9AYE=; pool lt 519826000003, hash zKfX8I3FW3vrM0rRw3OjinTcfu5M4QVEgSrOremmW3Y=). On our own node the Elector credit was 10,677.712748004 TOS in every snapshot from 06:30:01Z to 11:50:01Z that day, and 0 at 12:30:01Z.
+
+Read check (UTC, successes/20, median/p95, first and last heads): PASS (handover runs PASS; quiet check PASS): 2026-12-22T23:30:01Z (before handover): 20/20, median 0.8 ms, p95 0.9 ms, heads 340034 -> 340059; 2026-12-23T00:30:00Z (after handover): 20/20, median 0.8 ms, p95 1.5 ms, heads 345877 -> 345917; 2026-12-23T09:00:01Z (quiet as far as we know: no load window announced or reported for 2026-12-23 up to 2026-12-24T00:51Z): 20/20, median 0.7 ms, p95 0.9 ms, heads 397314 -> 397344 (term 1, median/p95: 0.7/1.0 ms quiet, 0.6/0.8 ms before and 0.8/1.0 ms after the handover); 10 more runs from 2026-12-23T06:30:01Z to 2026-12-23T11:30:01Z: each 20/20, worst p95 1.2 ms; no backward move of the head in any of these checks; both services active at all 13 runs
+
+Coordinated load window (if any, host observations before and after): NOT RUN: no window this term (none announced or reported up to 2026-12-24T00:51Z in #public-test or in the coordinator's report reviews)
+
+Incident or unresolved item: none in term 2, and nothing is open on our side; concurrent on the host: an unattended package update of liberror-perl at 2026-12-23T08:33:33Z, neither tos-testnet service restarted
+  - Uptime in term 2: the public uptime feed of 2026-12-24T00:05Z has ext-03 signed in all 7 assessed samples, 0 missed; in our own signer tally (certificates as stored by our own node, signatures not verified) our signature is in 3,596 of 3,600 blocks in the six sample windows of the term (the handover and 00:00 UTC samples share one window).
+
+Clock (check-clock.py line and its UTC time): 2026-12-24T00:32:45Z: clock ok: ntpd with 1 selected source, offset +1.285 ms (local minus NTP, limit 100 ms), NTPSynchronized=yes
